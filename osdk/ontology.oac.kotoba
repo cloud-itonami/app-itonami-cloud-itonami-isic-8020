@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8020
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.securitysystemsserviceoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8020")
+  (:iri-base "https://itonami.cloud/ns/security-systems-service-operations#")
+
+  (class :security-systems-service-operations/MonitoredSystem
+    (:extends [:kotoba/Resource])
+    (:implements [:security-systems-service-operations/DomainGovernedArtifact])
+    (:primary-key :security-systems-service-operations/entityId)
+    (:required [:security-systems-service-operations/entityId :security-systems-service-operations/systemType :security-systems-service-operations/equipmentModel :security-systems-service-operations/installationDate :security-systems-service-operations/monitoringActive :security-systems-service-operations/lastMaintenanceDate])
+    (:invariant "A MonitoredSystem must have at least one InstallationSchedule before its monitoringActive property can be set to true.")
+    (:meaning "governor"))
+
+  (class :security-systems-service-operations/TechnicianDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:security-systems-service-operations/DomainGovernedArtifact])
+    (:primary-key :security-systems-service-operations/entityId)
+    (:required [:security-systems-service-operations/entityId :security-systems-service-operations/dispatchCode :security-systems-service-operations/technicianId :security-systems-service-operations/missionType :security-systems-service-operations/scheduledStart :security-systems-service-operations/completed])
+    (:invariant "A MonitoringLog with verified=true must have a responseDurationSeconds value greater than zero.")
+    (:meaning "validator"))
+
+  (class :security-systems-service-operations/EquipmentSupplyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:security-systems-service-operations/DomainGovernedArtifact])
+    (:primary-key :security-systems-service-operations/entityId)
+    (:required [:security-systems-service-operations/entityId :security-systems-service-operations/supplyOrderCode :security-systems-service-operations/itemDescription :security-systems-service-operations/quantity :security-systems-service-operations/unitCost :security-systems-service-operations/delivered])
+    (:invariant "An EquipmentSupplyRecord linked to an InstallationSchedule must have delivered=true before that schedule's phaseCount can be incremented.")
+    (:meaning "reconciler"))
+
+  (class :security-systems-service-operations/MonitoringLog
+    (:extends [:kotoba/Resource])
+    (:implements [:security-systems-service-operations/DomainGovernedArtifact])
+    (:primary-key :security-systems-service-operations/entityId)
+    (:required [:security-systems-service-operations/entityId :security-systems-service-operations/eventCode :security-systems-service-operations/sensorZone :security-systems-service-operations/eventTimestamp :security-systems-service-operations/verified :security-systems-service-operations/responseDurationSeconds])
+    (:invariant "A SecurityConcernFlag with severityLevel >= 4 must have a corresponding TechnicianDispatch with missionType='emergency-response' within 24 h")
+    (:meaning "governor"))
+
+  (class :security-systems-service-operations/InstallationSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:security-systems-service-operations/DomainGovernedArtifact])
+    (:primary-key :security-systems-service-operations/entityId)
+    (:required [:security-systems-service-operations/entityId :security-systems-service-operations/scheduleCode :security-systems-service-operations/plannedStartDate :security-systems-service-operations/plannedEndDate :security-systems-service-operations/roboticsAssisted :security-systems-service-operations/phaseCount])
+    (:invariant "A TechnicianDispatch cannot be created with completed=true unless the dispatchCode matches an existing record with missionType in [installat")
+    (:meaning "validator"))
+
+  (class :security-systems-service-operations/SecurityConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:security-systems-service-operations/DomainGovernedArtifact])
+    (:primary-key :security-systems-service-operations/entityId)
+    (:required [:security-systems-service-operations/entityId :security-systems-service-operations/concernCode :security-systems-service-operations/severityLevel :security-systems-service-operations/raisedAt :security-systems-service-operations/resolved :security-systems-service-operations/notes])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A flagged concern or anomaly raised during monitoring, installation, or maintenance operations."))
+
+  (relation :security-systems-service-operations/systemHasMonitoringLog
+    (:from :security-systems-service-operations/MonitoredSystem)
+    (:to :security-systems-service-operations/MonitoringLog)
+    (:foreign-key :security-systems-service-operations/entityId))
+
+  (relation :security-systems-service-operations/dispatchAssignedToSystem
+    (:from :security-systems-service-operations/TechnicianDispatch)
+    (:to :security-systems-service-operations/MonitoredSystem)
+    (:foreign-key :security-systems-service-operations/entityId))
+
+  (relation :security-systems-service-operations/scheduleCoversSystem
+    (:from :security-systems-service-operations/InstallationSchedule)
+    (:to :security-systems-service-operations/MonitoredSystem)
+    (:foreign-key :security-systems-service-operations/entityId))
+
+  (relation :security-systems-service-operations/supplyRecordForSchedule
+    (:from :security-systems-service-operations/EquipmentSupplyRecord)
+    (:to :security-systems-service-operations/InstallationSchedule)
+    (:foreign-key :security-systems-service-operations/entityId))
+
+  (relation :security-systems-service-operations/concernRaisedOnSystem
+    (:from :security-systems-service-operations/SecurityConcernFlag)
+    (:to :security-systems-service-operations/MonitoredSystem)
+    (:foreign-key :security-systems-service-operations/entityId))
+
+  (action :security-systems-service-operations/dispatch-technician
+    (:target :security-systems-service-operations/TechnicianDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a technician dispatch record assigning a technician to an installation or maintenance mission."))
+
+  (action :security-systems-service-operations/flag-security-concern
+    (:target :security-systems-service-operations/SecurityConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a new security concern flag against a monitored system with severity and notes."))
+
+  (action :security-systems-service-operations/log-monitoring-event
+    (:target :security-systems-service-operations/MonitoringLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new monitoring event captured by a security system including zone, timestamp, and verification status."))
+
+  (action :security-systems-service-operations/schedule-installation
+    (:target :security-systems-service-operations/InstallationSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or modify an installation schedule defining phases, dates, and robotics-assist configuration."))
+
+  (action :security-systems-service-operations/coordinate-equipment-supply
+    (:target :security-systems-service-operations/EquipmentSupplyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an equipment supply record linking hardware procurement to an installation schedule."))
+
+)
