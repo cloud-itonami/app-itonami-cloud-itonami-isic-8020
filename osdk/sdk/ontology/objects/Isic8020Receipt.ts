@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstallationSchedule } from './InstallationSchedule.js';
+import type { Isic8020SchemeEntry } from './Isic8020SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentSupplyRecord {
+export namespace Isic8020Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'delivered'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'itemDescription'
-    | 'quantity'
-    | 'supplyOrderCode'
-    | 'unitCost'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supplyRecords: InstallationSchedule.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8020SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace EquipmentSupplyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Delivered'
-     */
-    readonly delivered: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace EquipmentSupplyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ItemDescription'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemDescription: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'ReceiptId'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SupplyOrderCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supplyOrderCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCost'
+     *   display name: 'RootCid'
      */
-    readonly unitCost: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace EquipmentSupplyRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentSupplyRecord, EquipmentSupplyRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8020Receipt, Isic8020Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentSupplyRecord.Props = keyof EquipmentSupplyRecord.Props,
-  > = $Osdk.Instance<EquipmentSupplyRecord, OPTIONS, K>;
+    K extends keyof Isic8020Receipt.Props = keyof Isic8020Receipt.Props,
+  > = $Osdk.Instance<Isic8020Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentSupplyRecord.Props = keyof EquipmentSupplyRecord.Props,
+    K extends keyof Isic8020Receipt.Props = keyof Isic8020Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentSupplyRecord extends $ObjectTypeDefinition {
+export interface Isic8020Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentSupplyRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8020Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentSupplyRecord.ObjectSet;
-    props: EquipmentSupplyRecord.Props;
-    linksType: EquipmentSupplyRecord.Links;
-    strictProps: EquipmentSupplyRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EquipmentSupplyRecord';
-    description: 'A procurement or supply-chain record tracking security hardware ordered or delivered for a project.';
-    displayName: 'Equipment Supply Record';
+    objectSet: Isic8020Receipt.ObjectSet;
+    props: Isic8020Receipt.Props;
+    linksType: Isic8020Receipt.Links;
+    strictProps: Isic8020Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8020Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8020.';
+    displayName: 'ISIC-8020 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface EquipmentSupplyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supplyRecords: $ObjectMetadata.Link<InstallationSchedule, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8020SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface EquipmentSupplyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Delivered'
-       */
-      delivered: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface EquipmentSupplyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ItemDescription'
+       *   display name: 'OntologyVerificationState'
        */
-      itemDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'ReceiptId'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyOrderCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      supplyOrderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCost'
+       *   display name: 'RootCid'
        */
-      unitCost: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface EquipmentSupplyRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentSupplyRecord';
+    rid: 'ri.Isic8020Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentSupplyRecord = {
+export const Isic8020Receipt = {
   type: 'object',
-  apiName: 'EquipmentSupplyRecord',
+  apiName: 'Isic8020Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentSupplyRecord',
+    rid: 'ri.Isic8020Receipt',
   },
-} satisfies EquipmentSupplyRecord & { internalDoNotUseMetadata: { rid: string } } as EquipmentSupplyRecord;
+} satisfies Isic8020Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8020Receipt;

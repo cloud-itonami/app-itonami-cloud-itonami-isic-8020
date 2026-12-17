@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MonitoredSystem } from './MonitoredSystem.js';
+import type { Isic8020ConceptNode } from './Isic8020ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SecurityConcernFlag {
+export namespace Isic8020CrosswalkEdge {
   export type PropertyKeys =
-    | 'concernCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'notes'
-    | 'raisedAt'
-    | 'resolved'
-    | 'severityLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly concernFlags: MonitoredSystem.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8020ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace SecurityConcernFlag {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace SecurityConcernFlag {
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'MappingRelation'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RaisedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly raisedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Resolved'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolved: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace SecurityConcernFlag {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SecurityConcernFlag, SecurityConcernFlag.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8020CrosswalkEdge, Isic8020CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SecurityConcernFlag.Props = keyof SecurityConcernFlag.Props,
-  > = $Osdk.Instance<SecurityConcernFlag, OPTIONS, K>;
+    K extends keyof Isic8020CrosswalkEdge.Props = keyof Isic8020CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8020CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SecurityConcernFlag.Props = keyof SecurityConcernFlag.Props,
+    K extends keyof Isic8020CrosswalkEdge.Props = keyof Isic8020CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SecurityConcernFlag extends $ObjectTypeDefinition {
+export interface Isic8020CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SecurityConcernFlag';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8020CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SecurityConcernFlag.ObjectSet;
-    props: SecurityConcernFlag.Props;
-    linksType: SecurityConcernFlag.Links;
-    strictProps: SecurityConcernFlag.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SecurityConcernFlag';
-    description: 'A flagged concern or anomaly raised during monitoring, installation, or maintenance operations.';
-    displayName: 'Security Concern Flag';
+    objectSet: Isic8020CrosswalkEdge.ObjectSet;
+    props: Isic8020CrosswalkEdge.Props;
+    linksType: Isic8020CrosswalkEdge.Links;
+    strictProps: Isic8020CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8020CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8020 concepts to external registries.';
+    displayName: 'ISIC-8020 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface SecurityConcernFlag extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concernFlags: $ObjectMetadata.Link<MonitoredSystem, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic8020ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernCode'
+       *   display name: 'CanonicalTargetId'
        */
-      concernCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface SecurityConcernFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface SecurityConcernFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'MappingRelation'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RaisedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      raisedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resolved'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'TargetConceptCode'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface SecurityConcernFlag extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SecurityConcernFlag';
+    rid: 'ri.Isic8020CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SecurityConcernFlag = {
+export const Isic8020CrosswalkEdge = {
   type: 'object',
-  apiName: 'SecurityConcernFlag',
+  apiName: 'Isic8020CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SecurityConcernFlag',
+    rid: 'ri.Isic8020CrosswalkEdge',
   },
-} satisfies SecurityConcernFlag & { internalDoNotUseMetadata: { rid: string } } as SecurityConcernFlag;
+} satisfies Isic8020CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8020CrosswalkEdge;
