@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-8020" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-802-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.securitysystemsserviceoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic8020" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic8020" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISIC 8020 Security Systems Service Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for electronic security-systems service operations covering alarm, CCTV, and access-control installation, maintenance, and monitoring activities." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/security-systems-service-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-8020 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-8020: cloud-itonami-8020" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic8020ToRepositoryAnchor",
+    "fromObject": "Isic8020SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic8020ToCanonicalParent",
+    "fromObject": "Isic8020SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-8020-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MonitoredSystem": "entityId",
-  "TechnicianDispatch": "entityId",
-  "EquipmentSupplyRecord": "entityId",
-  "MonitoringLog": "entityId",
-  "InstallationSchedule": "entityId",
-  "SecurityConcernFlag": "entityId"
+  "Isic8020SchemeEntry": "schemeEntryId",
+  "Isic8020ConceptNode": "conceptNodeId",
+  "Isic8020CrosswalkEdge": "crosswalkEdgeId",
+  "Isic8020Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "dispatch-technician": {
-    "objectType": "TechnicianDispatch",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic8020SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "flag-security-concern": {
-    "objectType": "SecurityConcernFlag",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic8020ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "log-monitoring-event": {
-    "objectType": "MonitoringLog",
-    "primaryKey": "entityId"
-  },
-  "schedule-installation": {
-    "objectType": "InstallationSchedule",
-    "primaryKey": "entityId"
-  },
-  "coordinate-equipment-supply": {
-    "objectType": "EquipmentSupplyRecord",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic8020CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
